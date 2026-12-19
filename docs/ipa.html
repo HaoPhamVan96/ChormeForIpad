@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glide bản cài đặt</title>
+<meta name="claude:search" content="Trang tải ứng dụng Glide, trình duyệt xem phim cho iPad với nút tua lùi và tới 10 giây to như trình phát iPhone. Có hình iPad minh hoạ chế độ xem phim, các cử chỉ chạm, nút tải IPA, thêm nguồn AltStore / SideStore và cách tự đánh version. Nền tối đỏ cam như rạp chiếu, giống trang giới thiệu app.">
+<meta name="description" content="Trình duyệt xem phim cho iPad: tua ±10 giây một chạm, chặn quảng cáo, chặn vuốt nhầm đa nhiệm.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e12;--bg2:#15161c;--card:#1d2028;--ink:#f4f1ee;--dim:#a8a3a0;--line:rgba(255,255,255,.09);--a:#ff6b3d;--a2:#ffa43d;--pink:#e83a5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;margin:0;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,14,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Manrope,sans-serif;text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--dim);font-weight:500;padding:10px 12px;border-radius:10px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--card)}
+.hero{background:radial-gradient(900px 520px at 75% 30%,rgba(255,107,61,.28),transparent 70%),radial-gradient(700px 500px at 10% 90%,rgba(232,58,92,.16),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.lead{color:var(--dim);font-size:17px;max-width:34em;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.btn.main{background:linear-gradient(90deg,var(--a2),var(--a),var(--pink));border:0;color:#fff;box-shadow:0 12px 30px rgba(255,107,61,.35)}
+.btn:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.meta{margin-top:16px;color:var(--dim);font-size:14px}
+.meta b{color:var(--ink)}
+/* iPad minh hoạ */
+.ipad{position:relative;aspect-ratio:4/3;border-radius:clamp(18px,3vw,38px);background:linear-gradient(145deg,#3a3d46,#17181d);padding:clamp(8px,1.4vw,16px);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15);transform:rotate(-2deg)}
+.screen{position:relative;height:100%;border-radius:clamp(10px,1.8vw,24px);overflow:hidden;background:#000}
+.screen svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4% 5%;background:linear-gradient(#000a,#0000 30%,#0000 62%,#000c)}
+.top{display:flex;gap:2%;align-items:center}
+.g{display:grid;place-items:center;width:clamp(22px,3.4vw,40px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18)}
+.g svg{width:45%;height:45%}
+.ttl{color:#fff;font-size:clamp(9px,1.2vw,14px);font-weight:600;margin-left:1%}
+.mid{display:flex;justify-content:center;align-items:center;gap:12%}
+.c{display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);width:clamp(40px,7vw,86px);aspect-ratio:1;color:#fff;font:800 clamp(10px,1.3vw,16px) Manrope,sans-serif;position:relative}
+.c.play{width:clamp(52px,9vw,108px)}
+.c svg{width:60%;height:60%}
+.c span{position:absolute;font-size:.8em}
+.bar{height:clamp(4px,.6vw,7px);border-radius:9px;background:rgba(255,255,255,.25);position:relative}
+.bar i{position:absolute;inset:0 58% 0 0;border-radius:9px;background:linear-gradient(90deg,var(--a2),var(--a),var(--pink))}
+.bar i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff}
+.times{display:flex;justify-content:space-between;color:#ddd;font-size:clamp(8px,1vw,12px);margin-top:1.2%;font-variant-numeric:tabular-nums}
+.ripple{position:absolute;top:-30%;bottom:-30%;right:-20%;width:48%;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;padding-left:9%;color:#fff;font:700 clamp(9px,1.3vw,15px) Manrope,sans-serif}
+.tap{position:absolute;right:9%;top:60%;width:clamp(18px,3vw,34px);aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+/* sections */
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:34px}
+.head p{color:var(--dim);max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.f svg{width:30px;height:30px;color:var(--a);margin-bottom:14px}
+.f p{color:var(--dim);margin-top:8px;font-size:15px}
+.gest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
+.gs{border-top:3px solid var(--a);padding-top:16px}
+.gs b{display:block;font:800 24px Manrope,sans-serif;color:var(--a2);margin-bottom:6px}
+.gs p{color:var(--dim);font-size:15px;margin-top:4px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--a2),var(--pink));font:800 22px Manrope,sans-serif;color:#fff}
+.step p{color:var(--dim);font-size:15px;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.ver{display:grid;gap:10px}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.vr code{font:500 14px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.vr span{font:800 15px Manrope,sans-serif;color:var(--a2);font-variant-numeric:tabular-nums}
+.note{color:var(--dim);font-size:14px;margin-top:14px}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ipad{transform:none}}
+@media(max-width:520px){nav .links a:not(.dl){display:none}}
+@media(prefers-reduced-motion:no-preference){.tap{animation:tap 1.6s ease-out infinite}@keyframes tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="./"><img src="icon.png" alt="">Glide</a>
+    <div class="links">
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#cai-dat">Cài đặt</a>
+      <a href="#phien-ban">Phiên bản</a>
+      <a class="dl" href="https://github.com/HaoPhamVan96/ChormeForIpad">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Xem phim trên iPad, tua 10 giây chỉ một chạm</h1>
+      <p class="lead">Glide là trình duyệt cho iPad: gõ địa chỉ như trình duyệt thường, mở nhiều tab. Bấm toàn màn hình là vào chế độ xem phim với nút ⟲10 ▶ ⟳10 to như trình phát iPhone, không còn phải thu nhỏ rồi bấm trượt hay vuốt nhầm đa nhiệm.</p>
+      <div class="cta">
+        <a class="btn main" id="dl" href="https://github.com/HaoPhamVan96/ChormeForIpad/releases/latest/download/Glide.ipa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
+          <span id="dlText">Tải Glide.ipa</span>
+        </a>
+        <a class="btn" id="alt" href="#cai-dat">Thêm vào AltStore</a>
+        <a class="btn" id="side" href="#cai-dat">Thêm vào SideStore</a>
+      </div>
+      <p class="meta" id="meta">iPadOS 16 trở lên · miễn phí, mã nguồn mở</p>
+    </div>
+
+    <div class="ipad" role="img" aria-label="iPad đang ở chế độ xem phim của Glide, có nút tua lùi 10 giây, phát và tua tới 10 giây">
+      <div class="screen">
+        <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a4a"/><stop offset=".55" stop-color="#d9566b"/><stop offset="1" stop-color="#ffb36b"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2f5e"/><stop offset="1" stop-color="#1a1230"/></linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#sky)"/>
+          <circle cx="250" cy="176" r="46" fill="#ffd68a"/>
+          <path d="M0 170 Q60 120 120 160 T240 150 T400 140 V300 H0Z" fill="#7a3a68" opacity=".7"/>
+          <path d="M0 190 Q90 150 170 185 T330 175 T400 170 V300 H0Z" fill="#4a2450"/>
+          <rect y="205" width="400" height="95" fill="url(#sea)"/>
+          <path d="M210 212 H290 M222 226 H280 M236 240 H266" stroke="#ffd68a" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path d="M40 300 L58 222 L66 222 L84 300Z" fill="#120b1c"/>
+          <path d="M20 232 Q62 200 104 232" fill="none" stroke="#120b1c" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="ripple">» +20 giây</div>
+        <span class="tap"></span>
+        <div class="ui">
+          <div class="top">
+            <span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+            <span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1" fill="#fff"/></svg></span>
+            <span class="ttl">Hoàng hôn trên biển · Tập 3</span>
+          </div>
+          <div class="mid">
+            <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v4h4"/></svg><span>10</span></span>
+            <span class="c play"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
+            <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 3v4h-4"/></svg><span>10</span></span>
+          </div>
+          <div>
+            <div class="bar"><i></i></div>
+            <div class="times"><span>18:42</span><span>-25:16</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="tinh-nang">
+  <div class="wrap">
+    <div class="head">
+      <h2>Mọi thứ để xem phim cho sướng</h2>
+      <p>Giữ cảm giác Chrome trên iPad ở phần duyệt web, còn phần xem phim học theo trình phát iPhone khi xoay ngang.</p>
+    </div>
+    <div class="grid" id="features"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cử chỉ trong chế độ xem phim</h2>
+      <p>Không cần bấm trúng nút nhỏ: chạm ở đâu trên màn hình cũng được.</p>
+    </div>
+    <div class="gest" id="gestures"></div>
+  </div>
+</section>
+
+<section class="band" id="cai-dat">
+  <div class="wrap two">
+    <div>
+      <h2>Cài đặt lên iPad</h2>
+      <p class="note">Glide không có trên App Store. File IPA chưa ký, công cụ sideload sẽ ký bằng Apple ID của bạn (tài khoản miễn phí phải ký lại mỗi 7 ngày, AltStore / SideStore tự làm việc này).</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band alt" id="phien-ban">
+  <div class="wrap two">
+    <div>
+      <h2>Tự build, tự đánh version</h2>
+      <p class="note">Mỗi lần push lên <code>main</code>, GitHub Actions build IPA trên macOS, tự tính version theo commit, tạo tag và Release mới nhất, rồi cập nhật trang này cùng nguồn AltStore. App tự báo khi có bản mới.</p>
+    </div>
+    <div class="ver" id="ver"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Glide · trình duyệt xem phim cho iPad</span>
+    <a href="https://github.com/HaoPhamVan96/ChormeForIpad/releases">Tất cả bản phát hành</a>
+  </div>
+</footer>
+
+<script>
+{
+  const ico = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const features = [
+    [ico('<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v4h4"/>'), 'Tua ±10 giây thật to', 'Nút ⟲10 ▶ ⟳10 ở giữa màn hình như iPhone, chọn bước 5 / 10 / 15 / 30 giây.'],
+    [ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/>'), 'Duyệt web như Chrome', 'Dải tab trên cùng, thanh địa chỉ gõ link hoặc tìm kiếm, dấu trang, lịch sử, gợi ý khi gõ.'],
+    [ico('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'), 'Chặn quảng cáo, popup', 'Chặn sẵn các mạng quảng cáo hay gặp ở trang phim và cửa sổ bật lên tự mở.'],
+    [ico('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>'), 'Không vuốt nhầm đa nhiệm', 'Chế độ xem phim ẩn thanh trạng thái, thanh Home, vuốt từ mép phải vuốt 2 lần mới mở đa nhiệm.'],
+    [ico('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>'), 'Hình trong hình, chạy nền', 'Bật PiP để vừa xem vừa làm việc khác, tiếng vẫn phát khi gạt im lặng.'],
+    [ico('<path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/>'), 'Bàn phím rời', '⌘T tab mới, ⌘L thanh địa chỉ, ⌥← ⌥→ tua, phím cách phát / dừng, Esc thoát.'],
+  ];
+  const gestures = [
+    ['1 chạm', 'Hiện / ẩn điều khiển', 'Tự ẩn sau 3,5 giây khi đang phát.'],
+    ['2 chạm', 'Mép trái / phải', 'Lùi / tới, chạm liên tục để cộng dồn: 10, 20, 30 giây…'],
+    ['Chụm', 'Lấp kín màn hình', 'Mở hai ngón để phóng kín, chụm lại để vừa khung.'],
+    ['Vuốt ↓', 'Thoát chế độ xem phim', 'Hoặc bấm ✕ ở góc trên bên trái.'],
+    ['Khoá', 'Chống chạm nhầm', 'Khoá màn hình khi đưa iPad cho trẻ xem.'],
+  ];
+  const steps = [
+    ['Cài AltStore hoặc SideStore', 'Theo hướng dẫn trên trang của AltStore / SideStore (cần máy tính lần đầu). Có thể dùng Sideloadly hoặc TrollStore thay thế.'],
+    ['Thêm nguồn Glide', 'Bấm nút "Thêm vào AltStore / SideStore" ở trên, app sẽ tự hiện bản mới mỗi khi có phát hành.'],
+    ['Hoặc tải thẳng IPA', 'Bấm "Tải Glide.ipa", mở bằng AltStore / SideStore, hoặc kéo vào Sideloadly trên máy tính.'],
+  ];
+  const ver = [
+    ['fix: sửa lỗi tua trên iframe', '1.4.2 → 1.4.3'],
+    ['feat: thêm khoá màn hình', '1.4.3 → 1.5.0'],
+    ['feat!: đổi bố cục trình phát', '1.5.0 → 2.0.0'],
+    ['docs: … [skip release]', 'không phát hành'],
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('features').innerHTML = features.map(([i, t, d]) => `<div class="f">${i}<h3>${t}</h3><p>${d}</p></div>`).join('');
+  document.getElementById('gestures').innerHTML = gestures.map(([k, t, d]) => `<div class="gs"><b>${k}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+  document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<div class="step"><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+  document.getElementById('ver').innerHTML = ver.map(([c, v]) => `<div class="vr"><code>${esc(c)}</code><span>${esc(v)}</span></div>`).join('');
+
+  const src = new URL('apps.json', location.href).href;
+  document.getElementById('alt').href = 'altstore://source?url=' + encodeURIComponent(src);
+  document.getElementById('side').href = 'sidestore://source?url=' + encodeURIComponent(src);
+
+  fetch('apps.json').then(r => r.ok ? r.json() : null).then(j => {
+    const v = j && j.apps && j.apps[0] && j.apps[0].versions && j.apps[0].versions[0];
+    if (!v) return;
+    document.getElementById('dlText').textContent = 'Tải Glide v' + v.version;
+    document.getElementById('dl').href = v.downloadURL;
+    const mb = (v.size / 1048576).toFixed(1);
+    const d = new Date(v.date).toLocaleDateString('vi-VN');
+    const meta = document.getElementById('meta');
+    meta.textContent = '';
+    const b = document.createElement('b');
+    b.textContent = 'v' + v.version;
+    meta.append(b, ` · ${mb} MB · phát hành ${d} · iPadOS ${v.minOSVersion}+`);
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

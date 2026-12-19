@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glide cho iPad</title>
-<meta name="claude:search" content="Trang tải ứng dụng Glide, trình duyệt xem phim cho iPad với nút tua lùi và tới 10 giây to như trình phát iPhone. Có hình iPad minh hoạ chế độ xem phim, các cử chỉ chạm, nút tải IPA, thêm nguồn AltStore / SideStore và cách tự đánh version. Nền tối đỏ cam như rạp chiếu, giống trang giới thiệu app.">
-<meta name="description" content="Trình duyệt xem phim cho iPad: tua ±10 giây một chạm, chặn quảng cáo, chặn vuốt nhầm đa nhiệm.">
+<title>Glide nút xem phim</title>
+<meta name="claude:search" content="Trang hướng dẫn cài Phím tắt Glide cho Safari trên iPad: chép mã, dán vào app Phím tắt, rồi khi xem phim bấm Chia sẻ → Glide để có nút tua lùi / tới 10 giây to và video phủ kín màn hình. Có hình iPad minh hoạ, chọn bước tua, các bước cài có đánh số, cử chỉ chạm. Nền tối đỏ cam như rạp chiếu.">
+<meta name="description" content="Nút Glide cho Safari trên iPad: tua ±10 giây một chạm trên mọi trang phim, miễn phí, không cài app.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,17 +89,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ipad{transform:none}}
 @media(max-width:520px){nav .links a:not(.dl){display:none}}
 @media(prefers-reduced-motion:no-preference){.tap{animation:tap 1.6s ease-out infinite}@keyframes tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}}
+
+.copy{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg span{color:var(--dim);font-size:15px;margin-right:6px}
+.seg button{min-width:64px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:linear-gradient(90deg,var(--a2),var(--a),var(--pink));border-color:transparent;color:#fff}
+.btn.main{cursor:pointer;font-size:16px}
+button.btn{font:600 16px Inter,system-ui,sans-serif;color:#fff}
+.ok{color:#7bd389;font-weight:600;min-height:1.6em}
+details{color:var(--dim);font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;height:140px;background:var(--bg);color:var(--dim);border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.step b.k{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 8px;font-weight:600;white-space:nowrap}
+.warn{background:rgba(255,164,61,.1);border:1px solid rgba(255,164,61,.35);border-radius:18px;padding:18px 20px;color:var(--ink)}
+.warn p{color:var(--dim);font-size:15px;margin-top:6px}
 </style>
 </head>
 <body>
 <nav>
   <div class="wrap">
-    <a class="logo" href="#"><img src="icon.png" alt="">Glide</a>
+    <a class="logo" href="./"><img src="icon.png" alt="">Glide</a>
     <div class="links">
-      <a href="#tinh-nang">Tính năng</a>
-      <a href="#cai-dat">Cài đặt</a>
-      <a href="#phien-ban">Phiên bản</a>
-      <a class="dl" href="https://github.com/HaoPhamVan96/ChormeForIpad">GitHub</a>
+      <a href="#cai">Cài 1 lần</a>
+      <a href="#dung">Cách dùng</a>
+      <a class="dl" href="ipa.html">Bản app</a>
     </div>
   </div>
 </nav>
@@ -107,17 +121,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <header class="band hero">
   <div class="wrap">
     <div>
-      <h1>Xem phim trên iPad, tua 10 giây chỉ một chạm</h1>
-      <p class="lead">Glide là trình duyệt cho iPad: gõ địa chỉ như trình duyệt thường, mở nhiều tab. Bấm toàn màn hình là vào chế độ xem phim với nút ⟲10 ▶ ⟳10 to như trình phát iPhone, không còn phải thu nhỏ rồi bấm trượt hay vuốt nhầm đa nhiệm.</p>
+      <h1>Xem phim trên Safari, tua 10 giây chỉ một chạm</h1>
+      <p class="lead">Đang xem phim ở trang nào cũng được: bấm <b>Chia sẻ → Glide</b>, video phủ kín màn hình với nút ⟲10 ▶ ⟳10 to như trình phát iPhone. Miễn phí, không cài app, không hết hạn. Chỉ cần làm một Phím tắt, mất khoảng 1 phút.</p>
       <div class="cta">
-        <a class="btn main" id="dl" href="https://github.com/HaoPhamVan96/ChormeForIpad/releases/latest/download/Glide.ipa">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
-          <span id="dlText">Tải Glide.ipa</span>
-        </a>
-        <a class="btn" id="alt" href="#cai-dat">Thêm vào AltStore</a>
-        <a class="btn" id="side" href="#cai-dat">Thêm vào SideStore</a>
+        <button class="btn main" id="copy2" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+          Chép mã Glide
+        </button>
+        <a class="btn" href="#cai">Xem cách cài</a>
       </div>
-      <p class="meta" id="meta">iPadOS 16 trở lên · miễn phí, mã nguồn mở</p>
+      <p class="meta ok" id="ok2" aria-live="polite"></p>
     </div>
 
     <div class="ipad" role="img" aria-label="iPad đang ở chế độ xem phim của Glide, có nút tua lùi 10 giây, phát và tua tới 10 giây">
@@ -159,105 +172,94 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </header>
 
-<section class="band" id="tinh-nang">
-  <div class="wrap">
-    <div class="head">
-      <h2>Mọi thứ để xem phim cho sướng</h2>
-      <p>Giữ cảm giác Chrome trên iPad ở phần duyệt web, còn phần xem phim học theo trình phát iPhone khi xoay ngang.</p>
-    </div>
-    <div class="grid" id="features"></div>
-  </div>
-</section>
-
-<section class="band alt">
-  <div class="wrap">
-    <div class="head">
-      <h2>Cử chỉ trong chế độ xem phim</h2>
-      <p>Không cần bấm trúng nút nhỏ: chạm ở đâu trên màn hình cũng được.</p>
-    </div>
-    <div class="gest" id="gestures"></div>
-  </div>
-</section>
-
-<section class="band" id="cai-dat">
+<section class="band" id="cai">
   <div class="wrap two">
     <div>
-      <h2>Cài đặt lên iPad</h2>
-      <p class="note">Glide không có trên App Store. File IPA chưa ký, công cụ sideload sẽ ký bằng Apple ID của bạn (tài khoản miễn phí phải ký lại mỗi 7 ngày, AltStore / SideStore tự làm việc này).</p>
+      <h2>Cài 1 lần, dùng mãi</h2>
+      <p class="note">Làm trên iPad. Phím tắt là app có sẵn của Apple, không phải tải gì.</p>
+      <div class="copy" style="margin-top:22px">
+        <div class="seg" id="seg" role="group" aria-label="Bước tua"><span>Bước tua</span></div>
+        <button class="btn main" id="copy" type="button">Chép mã Glide</button>
+        <p class="ok" id="ok" aria-live="polite"></p>
+        <details><summary>Không chép được? Xem mã để tự chép</summary><textarea id="code" readonly></textarea></details>
+      </div>
     </div>
     <div class="steps" id="steps"></div>
   </div>
 </section>
 
-<section class="band alt" id="phien-ban">
+<section class="band alt" id="dung">
   <div class="wrap two">
     <div>
-      <h2>Tự build, tự đánh version</h2>
-      <p class="note">Mỗi lần push lên <code>main</code>, GitHub Actions build IPA trên macOS, tự tính version theo commit, tạo tag và Release mới nhất, rồi cập nhật trang này cùng nguồn AltStore. App tự báo khi có bản mới.</p>
+      <h2>Khi xem phim</h2>
+      <p class="note">Mở trang phim bằng Safari như bình thường, bấm phát video rồi bấm nút Chia sẻ (hình vuông có mũi tên lên) → <b>Glide</b>. Lần đầu Safari hỏi quyền, chọn <b>Luôn cho phép</b>. Chạy Glide lần nữa hoặc bấm ✕ để trở lại trang.</p>
+      <div class="warn" style="margin-top:22px">
+        <h3>Trang hiện "Video nằm trong khung của trang khác"?</h3>
+        <p>Nhiều trang phim đặt trình phát trong khung lấy từ trang khác, Safari không cho Glide chạm vào. Bấm <b>Mở trình phát</b> để mở thẳng khung đó, rồi chạy Glide lần nữa. Vài trang chặn cả cách này thì đành chịu.</p>
+      </div>
     </div>
-    <div class="ver" id="ver"></div>
+    <div class="gest" id="gestures"></div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap">
-    <span>Glide · trình duyệt xem phim cho iPad</span>
-    <a href="https://github.com/HaoPhamVan96/ChormeForIpad/releases">Tất cả bản phát hành</a>
+    <span>Glide · nút xem phim cho Safari trên iPad</span>
+    <a href="ipa.html">Bản app đầy đủ (IPA)</a>
   </div>
 </footer>
 
 <script>
 {
-  const ico = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  const features = [
-    [ico('<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v4h4"/>'), 'Tua ±10 giây thật to', 'Nút ⟲10 ▶ ⟳10 ở giữa màn hình như iPhone, chọn bước 5 / 10 / 15 / 30 giây.'],
-    [ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/>'), 'Duyệt web như Chrome', 'Dải tab trên cùng, thanh địa chỉ gõ link hoặc tìm kiếm, dấu trang, lịch sử, gợi ý khi gõ.'],
-    [ico('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'), 'Chặn quảng cáo, popup', 'Chặn sẵn các mạng quảng cáo hay gặp ở trang phim và cửa sổ bật lên tự mở.'],
-    [ico('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>'), 'Không vuốt nhầm đa nhiệm', 'Chế độ xem phim ẩn thanh trạng thái, thanh Home, vuốt từ mép phải vuốt 2 lần mới mở đa nhiệm.'],
-    [ico('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>'), 'Hình trong hình, chạy nền', 'Bật PiP để vừa xem vừa làm việc khác, tiếng vẫn phát khi gạt im lặng.'],
-    [ico('<path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/>'), 'Bàn phím rời', '⌘T tab mới, ⌘L thanh địa chỉ, ⌥← ⌥→ tua, phím cách phát / dừng, Esc thoát.'],
+  const steps = [
+    ['Cho phép Phím tắt chạy mã', 'Mở <b class="k">Cài đặt</b> → <b class="k">Ứng dụng</b> → <b class="k">Phím tắt</b> → <b class="k">Nâng cao</b>, bật <b class="k">Cho phép chạy tập lệnh</b>. (iPadOS 17 trở xuống: Cài đặt → Phím tắt → Nâng cao.)'],
+    ['Chép mã', 'Chọn bước tua rồi bấm <b class="k">Chép mã Glide</b> ở bên cạnh.'],
+    ['Tạo phím tắt mới', 'Mở app <b class="k">Phím tắt</b>, bấm <b class="k">+</b>. Đặt tên là <b class="k">Glide</b> (chạm vào tên ở trên cùng → Đổi tên).'],
+    ['Thêm tác vụ chạy mã', 'Bấm <b class="k">Thêm tác vụ</b>, gõ tìm <b class="k">JavaScript</b>, chọn <b class="k">Chạy JavaScript trên trang web</b>.'],
+    ['Dán mã', 'Chạm vào ô mã có sẵn trong tác vụ, chọn tất cả, xoá đi, rồi dán mã Glide vào.'],
+    ['Hiện trong nút Chia sẻ', 'Bấm <b class="k">ⓘ</b> (hoặc mũi tên cạnh tên phím tắt) → bật <b class="k">Hiển thị trong Bảng chia sẻ</b>. Bấm <b class="k">Xong</b>.'],
   ];
   const gestures = [
     ['1 chạm', 'Hiện / ẩn điều khiển', 'Tự ẩn sau 3,5 giây khi đang phát.'],
-    ['2 chạm', 'Mép trái / phải', 'Lùi / tới, chạm liên tục để cộng dồn: 10, 20, 30 giây…'],
+    ['2 chạm', 'Mép trái / phải', 'Lùi / tới, chạm tiếp để cộng dồn: 10, 20, 30 giây…'],
     ['Chụm', 'Lấp kín màn hình', 'Mở hai ngón để phóng kín, chụm lại để vừa khung.'],
-    ['Vuốt ↓', 'Thoát chế độ xem phim', 'Hoặc bấm ✕ ở góc trên bên trái.'],
-    ['Khoá', 'Chống chạm nhầm', 'Khoá màn hình khi đưa iPad cho trẻ xem.'],
+    ['Vuốt ↓', 'Thoát', 'Hoặc bấm ✕ góc trên bên trái.'],
   ];
-  const steps = [
-    ['Cài AltStore hoặc SideStore', 'Theo hướng dẫn trên trang của AltStore / SideStore (cần máy tính lần đầu). Có thể dùng Sideloadly hoặc TrollStore thay thế.'],
-    ['Thêm nguồn Glide', 'Bấm nút "Thêm vào AltStore / SideStore" ở trên, app sẽ tự hiện bản mới mỗi khi có phát hành.'],
-    ['Hoặc tải thẳng IPA', 'Bấm "Tải Glide.ipa", mở bằng AltStore / SideStore, hoặc kéo vào Sideloadly trên máy tính.'],
-  ];
-  const ver = [
-    ['fix: sửa lỗi tua trên iframe', '1.4.2 → 1.4.3'],
-    ['feat: thêm khoá màn hình', '1.4.3 → 1.5.0'],
-    ['feat!: đổi bố cục trình phát', '1.5.0 → 2.0.0'],
-    ['docs: … [skip release]', 'không phát hành'],
-  ];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('features').innerHTML = features.map(([i, t, d]) => `<div class="f">${i}<h3>${t}</h3><p>${d}</p></div>`).join('');
-  document.getElementById('gestures').innerHTML = gestures.map(([k, t, d]) => `<div class="gs"><b>${k}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
   document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<div class="step"><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
-  document.getElementById('ver').innerHTML = ver.map(([c, v]) => `<div class="vr"><code>${esc(c)}</code><span>${esc(v)}</span></div>`).join('');
+  document.getElementById('gestures').innerHTML = gestures.map(([k, t, d]) => `<div class="gs"><b>${k}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-  const src = new URL('apps.json', location.href).href;
-  document.getElementById('alt').href = 'altstore://source?url=' + encodeURIComponent(src);
-  document.getElementById('side').href = 'sidestore://source?url=' + encodeURIComponent(src);
+  const seg = document.getElementById('seg');
+  let step = +localStorage.getItem('glide.step') || 10;
+  [5, 10, 15, 30].forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'step' + n;
+    b.textContent = n + ' giây';
+    b.onclick = () => { step = n; localStorage.setItem('glide.step', n); paint(); build(); };
+    seg.appendChild(b);
+  });
+  function paint() { seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.id === 'step' + step)); }
+  paint();
 
-  fetch('apps.json').then(r => r.ok ? r.json() : null).then(j => {
-    const v = j && j.apps && j.apps[0] && j.apps[0].versions && j.apps[0].versions[0];
-    if (!v) return;
-    document.getElementById('dlText').textContent = 'Tải Glide v' + v.version;
-    document.getElementById('dl').href = v.downloadURL;
-    const mb = (v.size / 1048576).toFixed(1);
-    const d = new Date(v.date).toLocaleDateString('vi-VN');
-    const meta = document.getElementById('meta');
-    meta.textContent = '';
-    const b = document.createElement('b');
-    b.textContent = 'v' + v.version;
-    meta.append(b, ` · ${mb} MB · phát hành ${d} · iPadOS ${v.minOSVersion}+`);
-  }).catch(() => {});
+  let src = '';
+  const area = document.getElementById('code');
+  function build() { area.value = src ? 'var GLIDE_STEP = ' + step + ';\n' + src : ''; }
+  fetch('glide.js', { cache: 'no-cache' }).then(r => r.text()).then(t => { src = t; build(); });
+
+  async function copy(okId) {
+    const ok = document.getElementById(okId);
+    if (!area.value) { ok.textContent = 'Đang tải mã, thử lại sau giây lát.'; return; }
+    try {
+      await navigator.clipboard.writeText(area.value);
+    } catch (e) {
+      area.closest('details').open = true;
+      area.focus(); area.select();
+      try { document.execCommand('copy'); } catch (x) {}
+    }
+    ok.textContent = 'Đã chép mã (bước tua ' + step + ' giây). Giờ mở app Phím tắt và dán vào.';
+  }
+  document.getElementById('copy').onclick = () => copy('ok');
+  document.getElementById('copy2').onclick = () => copy('ok2');
 }
 </script>
 </body>

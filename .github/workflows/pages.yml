@@ -1,0 +1,44 @@
+# Trang web (GitHub Pages): trang hướng dẫn nút Glide cho Safari, mã glide.js, trang tải bản IPA, nguồn AltStore.
+# Chạy khi sửa docs/ hoặc sau mỗi lần release (để apps.json luôn là bản mới nhất).
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dựng trang
+        run: |
+          mkdir -p _site
+          cp -R docs/. _site/
+          # Nguồn AltStore lấy từ Release mới nhất (nếu đã có)
+          curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/apps.json" -o _site/apps.json || echo "Chưa có apps.json"
+          node -e "new Function(require('fs').readFileSync('_site/glide.js','utf8'))"
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

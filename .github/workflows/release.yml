@@ -1,5 +1,5 @@
 # Push lên main = tự ra bản mới: tự tính version (feat: -> minor, fix:/khác -> patch, "!:" / BREAKING -> major),
-# build IPA trên macOS, tạo tag vX.Y.Z + GitHub Release (latest), cập nhật nguồn AltStore + trang tải trên GitHub Pages.
+# build IPA trên macOS, tạo tag vX.Y.Z + GitHub Release (latest, kèm Glide.ipa + apps.json). Trang web do pages.yml đăng.
 # Bỏ qua phát hành: thêm [skip release] vào commit message. Ép kiểu tăng: Actions -> release -> Run workflow.
 name: release
 
@@ -10,6 +10,8 @@ on:
       - '**.md'
       - '.gitignore'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/pages.yml'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       bump:
@@ -20,8 +22,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: release
@@ -111,29 +111,3 @@ jobs:
         with:
           name: altstore-source
           path: dist/apps.json
-
-  pages:
-    # Trang tải + nguồn AltStore. Bật 1 lần: Settings -> Pages -> Source: GitHub Actions (repo public).
-    needs: release
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: altstore-source
-          path: _site
-      - name: Dựng trang
-        run: |
-          cp -R docs/. _site/
-          cp Glide/Assets.xcassets/AppIcon.appiconset/icon-1024.png _site/icon.png
-          ls -la _site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v4
