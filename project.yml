@@ -1,0 +1,28 @@
+name: Glide
+options:
+  bundleIdPrefix: io.github.haophamvan96
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Glide:
+    type: application
+    platform: iOS
+    sources:
+      - path: Glide
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.haophamvan96.glide
+        PRODUCT_NAME: Glide
+        INFOPLIST_FILE: Glide/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_BITCODE: NO
+    scheme: {}

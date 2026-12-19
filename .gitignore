@@ -1,0 +1,10 @@
+# Xcode (project sinh bằng XcodeGen từ project.yml)
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+dist/
+xcuserdata/
+*.ipa
+.DS_Store
+_site/

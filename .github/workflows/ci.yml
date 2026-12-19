@@ -1,0 +1,25 @@
+# Build thử mỗi pull request / nhánh khác main: chỉ kiểm tra biên dịch + đính kèm IPA để test, không phát hành.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build IPA (chưa ký)
+        run: scripts/build-ipa.sh "0.0.${{ github.run_number }}" "${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glide-ci-${{ github.run_number }}
+          path: dist/Glide.ipa
+          retention-days: 7

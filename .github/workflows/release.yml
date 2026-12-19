@@ -1,0 +1,139 @@
+# Push lên main = tự ra bản mới: tự tính version (feat: -> minor, fix:/khác -> patch, "!:" / BREAKING -> major),
+# build IPA trên macOS, tạo tag vX.Y.Z + GitHub Release (latest), cập nhật nguồn AltStore + trang tải trên GitHub Pages.
+# Bỏ qua phát hành: thêm [skip release] vào commit message. Ép kiểu tăng: Actions -> release -> Run workflow.
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Kiểu tăng version
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    if: ${{ !contains(github.event.head_commit.message, '[skip release]') }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+      previous: ${{ steps.v.outputs.previous }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: v
+        name: Tính version kế tiếp
+        run: |
+          bump="${{ inputs.bump }}"
+          [ "$bump" = "auto" ] && bump=""
+          version="$(scripts/next-version.sh $bump)"
+          # Đề phòng tag đã có (chạy lại workflow): tăng patch tới khi trống
+          while git rev-parse -q --verify "refs/tags/v$version" >/dev/null; do
+            IFS=. read -r a b c <<<"$version"; version="$a.$b.$((c + 1))"
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "previous=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n1)" >> "$GITHUB_OUTPUT"
+          echo "### Version: v$version (build ${{ github.run_number }})" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: version
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build IPA v${{ needs.version.outputs.version }}
+        run: scripts/build-ipa.sh "${{ needs.version.outputs.version }}" "${{ needs.version.outputs.build }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glide-ipa
+          path: dist/Glide.ipa
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD: ${{ needs.version.outputs.build }}
+      PREVIOUS: ${{ needs.version.outputs.previous }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: Glide-ipa
+          path: dist
+      - name: Ghi chú phát hành từ commit
+        run: |
+          range="${PREVIOUS:+$PREVIOUS..}HEAD"
+          {
+            echo "## Glide v$VERSION"
+            echo
+            git log --no-merges --format='- %s (%h)' "$range" | head -n 60
+            echo
+            echo "**Cài đặt:** tải \`Glide.ipa\` rồi cài bằng AltStore / SideStore / Sideloadly, hoặc thêm nguồn AltStore ở trang tải: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          } > notes.md
+          git log --no-merges --format='• %s' "$range" | head -n 15 > notes-short.txt
+          cat notes.md
+      - name: Nguồn AltStore (apps.json)
+        run: |
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/Glide.ipa"
+          python3 scripts/altstore-source.py "$VERSION" "$BUILD" dist/Glide.ipa "$url" notes-short.txt dist/apps.json
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Glide v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          body_path: notes.md
+          make_latest: true
+          files: |
+            dist/Glide.ipa
+            dist/apps.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: altstore-source
+          path: dist/apps.json
+
+  pages:
+    # Trang tải + nguồn AltStore. Bật 1 lần: Settings -> Pages -> Source: GitHub Actions (repo public).
+    needs: release
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: altstore-source
+          path: _site
+      - name: Dựng trang
+        run: |
+          cp -R docs/. _site/
+          cp Glide/Assets.xcassets/AppIcon.appiconset/icon-1024.png _site/icon.png
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
